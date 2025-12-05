@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sicurezza Stradale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= VARIABILI E RESET ================= */
+        :root {
+            --primary-color: #0d2b4e; /* Blu istituzionale scuro */
+            --accent-color: #3498db;   /* Azzurro per dettagli */
+            --bg-color: #f4f7f6;       /* Grigio chiarissimo per lo sfondo */
+            --text-color: #333333;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ================= HEADER & NAV ================= */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Animazione Hamburger */
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+        /* Menu a tendina */
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(13, 43, 78, 0.95); /* Blu scuro semitrasparente */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1001;
+        }
+
+        .nav-menu.active {
+            right: 0;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .nav-menu ul li {
+            margin: 25px 0;
+        }
+
+        .nav-menu ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: color 0.3s;
+        }
+
+        .nav-menu ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main {
+            margin-top: 100px; /* Spazio per l'header fisso */
+            padding: 0 20px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 60px;
+        }
+
+        /* Sezioni generali */
+        .section-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Statistiche */
+        .stats-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .stats-text {
+            flex: 1 1 300px;
+            font-size: 1.05rem;
+            color: #555;
+            text-align: justify;
+        }
+
+        .stats-img {
+            flex: 1 1 300px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ================= SLIDER ================= */
+        .slider-wrapper {
+            position: relative;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: var(--radius);
+            padding: 50px 60px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h2 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        .arrow:hover {
+            color: var(--white);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .arrow-left { left: 10px; }
+        .arrow-right { right: 10px; }
+
+        /* ================= POLIZIA ================= */
+        .police-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .police-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .police-header img {
+            width: 50px;
+            height: auto;
+        }
+        
+        .police-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--primary-color);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        /* ================= MEDIA QUERIES ================= */
+        @media (max-width: 768px) {
+            .section-card { padding: 25px; }
+            .slider-wrapper { padding: 40px 30px; }
+            .stats-text { text-align: left; }
+            h1 { font-size: 1.5rem; }
+            .arrow { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">SICUREZZA STRADALE</div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <ul>
+                <li><a href="statistiche.html">Statistiche</a></li>
+                <li><a href="IA.html">IA in sicurezza stradale</a></li>
+                <li><a href="aspetti-legali.html">Aspetti Legali</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="stats" class="section-card">
+            <div class="section-header">
+                <h1>Incidenti e Prevenzione</h1>
+            </div>
+            <div class="stats-content">
+                <div class="stats-text">
+                    <p>Gli incidenti stradali rappresentano una delle principali cause di morte e infortuni gravi nel mondo. Ogni anno migliaia di persone restano coinvolte in sinistri che spesso potrebbero essere evitati attraverso maggiore attenzione e rispetto delle regole.</p>
+                    <br>
+                    <p>Comprendere le dinamiche e le cause è il primo passo per sviluppare strategie di prevenzione efficaci, campagne di sensibilizzazione e interventi educativi mirati.</p>
+                </div>
+                <div class="stats-img">
+                    <img src="incidenti2025_info_01.png" alt="Grafico incidenti" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </section>
+
+        <section id="rischi" class="section-card">
+            <div class="section-header">
+                <h1>Rischi per Fascia d'Età</h1>
+            </div>
+            
+            <div class="slider-wrapper">
+                <div class="arrow arrow-left" onclick="changeSlide(-1)">&#10094;</div>
+                
+                <div class="slide active">
+                    <h2>Bambini (0–14 anni)</h2>
+                    <p>Molto vulnerabili, faticano a valutare distanze e pericoli. Gli incidenti avvengono spesso vicino a casa o scuola. L’uso corretto di seggiolini è fondamentale.</p>
+                </div>
+
+                <div class="slide">
+                    <h2>Giovani (15–29 anni)</h2>
+                    <p>Fascia più a rischio: velocità, distrazioni (smartphone) e inesperienza. Alta incidenza notturna o nel weekend, spesso legata ad alcol.</p>
+                </div>
+
+                <div class="slide">
+                    <h2>Adulti (30–45 anni)</h2>
+                    <p>Esposizione elevata per lavoro. Stress, fretta e stanchezza sono i fattori chiave, insieme all’uso del telefono alla guida.</p>
+                </div>
+
+                <div class="slide">
+                    <h2>Adulti Maturi (45–64 anni)</h2>
+                    <p>Inizio di tempi di reazione più lenti e affaticamento visivo. Rischio elevato durante tragitti lunghi o ripetitivi dove cala l'attenzione.</p>
+                </div>
+
+                <div class="slide">
+                    <h2>Anziani (65+ anni)</h2>
+                    <p>Diminuzione di vista, udito e riflessi rendono la guida complessa. Anche piccoli urti possono avere conseguenze fisiche gravi.</p>
+                </div>
+
+                <div class="arrow arrow-right" onclick="changeSlide(1)">&#10095;</div>
+            </div>
+        </section>
+
+        <section id="polizia" class="section-card">
+            <div class="police-container">
+                <div class="police-header">
+                    <img src="Stemma_della_Polizia_di_Stato.svg.png" alt="Stemma Polizia" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Stemma_della_Polizia_di_Stato.svg/150px-Stemma_della_Polizia_di_Stato.svg.png'">
+                    <h1>Ruolo della Polizia</h1>
+                </div>
+                <div class="police-text">
+                    <p>La <strong>Polizia Stradale</strong> interviene negli incidenti per mettere in sicurezza l’area, gestire il traffico e prevenire ulteriori pericoli. Gli agenti ricostruiscono la dinamica del sinistro, raccogliendo misurazioni e testimonianze.</p>
+                    <p>Controllano inoltre documenti e condizioni psicofisiche dei conducenti (alcoltest/drug test). Oltre all’intervento diretto, svolgono un ruolo preventivo cruciale con campagne educative per promuovere una cultura della guida sicura.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Sicurezza Stradale - [Russo, Liardo, Fratacci, Fornaro, Baglietti]
+    </footer>
+
+    <script>
+        // Gestione Menu Mobile
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const menuLinks = document.querySelectorAll('.nav-menu a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Chiudi menu quando si clicca un link
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove("active"));
+            slides[index].classList.add("active");
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play opzionale per lo slider (ogni 5 secondi)
+        setInterval(() => {
+            changeSlide(1);
+        }, 8000);
+    </script>
+</body>
+</html>
